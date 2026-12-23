@@ -38,12 +38,15 @@ nav a:hover{background:var(--rojo)}
 .tocable{cursor:pointer}
 .rotulo rect{fill:var(--tinta)}
 .rotulo text{fill:#fff;font-weight:800;font-size:23px;text-anchor:middle}
-#surf{transform:translate(690px,520px)}#r-ac{transform:translate(236px,545px)}#g-caserio{transform:translate(1160px,745px)}#g-cajas{transform:translate(150px,832px)}
+#surf{transform:translate(690px,520px)}#r-ac{transform:translate(236px,545px)}#g-caserio{transform:translate(1160px,745px)}#g-cajas{transform:translate(235px,826px) scale(.66)}#g-cajas .rotulo text{font-size:34px}#enf{transform:translate(163px,var(--ey,0px)) scale(1.6)}#grito{transform:translate(150px,-172px)}#enf #grito text{font-size:24px}
 #g-arrate{transform:translate(690px,835px) scale(1.12)}#g-ibai{transform:translate(530px,820px) scale(1.12)}#g-perro{transform:translate(880px,850px)}
 .cola{animation:cola .35s ease-in-out infinite alternate;transform-origin:-44px -34px}
 @keyframes cola{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}
 .ristra{animation:ristra 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
 @keyframes ristra{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+#salta{animation:salta .55s cubic-bezier(.3,0,.4,1) infinite alternate}
+@keyframes salta{from{transform:translateY(12px)}to{transform:translateY(-84px)}}
+#grito rect{fill:#fff}#grito text{fill:var(--rojo)}
 section{padding:clamp(64px,10vw,120px) max(20px,7vw)}
 .dentro{max-width:1080px;margin:auto}
 .verde{background:var(--verde);color:#fff}.rojo{background:var(--rojo);color:#fff}.mar{background:#d3e6e6}
@@ -74,12 +77,12 @@ footer p{margin:0 auto;max-width:1080px}
  #escena{position:static;height:auto;overflow:visible}
 }
 @media (max-aspect-ratio:1/1){
- #g-mar{transform:translate(-40px,310px)}#g-caserio{transform:translate(478px,1140px) scale(.84)}#g-cajas{transform:translate(40px,1600px)}
- #g-arrate{transform:translate(625px,1600px) scale(1.25)}#g-ibai{transform:translate(200px,1385px) scale(1.1)}#g-perro{transform:translate(400px,1400px)}#surf{transform:translate(376px,480px) scale(.7)}#r-ac{transform:translate(200px,535px)}
+ #g-mar{transform:translate(-40px,310px)}#g-caserio{transform:translate(478px,1140px) scale(.84)}#g-cajas{transform:translate(40px,1600px)}#g-cajas .rotulo text,#enf #grito text{font-size:32px}#enf{transform:translate(163px,var(--ey,0px)) scale(1.15)}#grito{transform:translate(0,-275px)}
+ #g-arrate{transform:translate(625px,1600px) scale(1.25)}#g-ibai{transform:translate(203px,1470px) scale(1.15)}#g-perro{transform:translate(462px,1400px)}#surf{transform:translate(376px,480px) scale(.7)}#r-ac{transform:translate(200px,535px)}
  .rotulo text{font-size:32px}
 }
 @media (max-width:760px){.dos{grid-template-columns:1fr}.programa li{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}#salta{transform:translateY(-80px)}}
 #juego{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--verde);color:#fff}
 #juego::backdrop{background:var(--verde)}
 .campo-j{max-width:560px;height:100%;margin:auto;padding:14px 20px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
@@ -325,6 +328,10 @@ function novia(g){
    if(s<1.3){const u=Math.max(0,s/1.3);t=u*u*(3-2*u)+Math.sin(u*40)*.012*(1-u)}else if(s<3)t=1;else if(s<3.5)t=1-((s-3)/.5)**2;else{pose(0);return}
    if(s>=1.3&&fin){fin();fin=null}pose(Math.max(0,t));ani=requestAnimationFrame(f)})(t0)}}}
 
+function enfadado(){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=novio();
+ $('#brindis',g).removeAttribute('id');$('path[d^="M-24,-154Q"]',g).setAttribute('d','M-24,-154L-50,-172L-56,-214');const m=$('circle[cx="-35"]',g);m.setAttribute('cx',-56);m.setAttribute('cy',-218);
+ const b=$('path[d^="M-7,-177Q"]',g);b.outerHTML='<ellipse cx="0" cy="-175" rx="8" ry="7" fill="#6d120e"/><path d="M-14,-206L-4,-201M14,-206L4,-201" stroke="#15201c" stroke-width="3.5" stroke-linecap="round"/>';
+ return g.innerHTML}
 const perro=`<g><g class="cola"><path d="M-44,-34Q-66,-46 -62,-66" stroke="#8a5530" stroke-width="10" fill="none" stroke-linecap="round"/></g>
  <path d="M-34,-20V0M-20,-18V0M18,-18V0M32,-20V0" stroke="#74431f" stroke-width="11" stroke-linecap="round"/><ellipse cx="-3" cy="-32" rx="47" ry="21" fill="#9a6238"/><path d="M20,-20Q34,-14 40,-34L30,-44z" fill="#e8cfae"/>
  <circle cx="44" cy="-58" r="21" fill="#9a6238"/><ellipse cx="60" cy="-51" rx="14" ry="10" fill="#e8cfae"/><ellipse cx="72" cy="-55" rx="5" ry="4" fill="#15201c"/><circle cx="50" cy="-63" r="3.4" fill="#15201c"/><path d="M34,-76Q16,-72 22,-44Q36,-48 40,-70z" fill="#74431f"/><path d="M58,-43q3,11 9,5l1,-7z" fill="#d5605a"/>
@@ -339,7 +346,7 @@ esc.innerHTML=`<g id="nubes" class="tocable" role="button" tabindex="0" aria-lab
 <a href="#boda" class="tocable" id="g-caserio">${caserio()}${rot('Pasa, pasa: la boda',0,38,240)}</a>
 <g id="g-ibai" class="tocable" role="button" tabindex="0" aria-label="Brindar con Ibai">${novio()}</g>
 <g id="g-perro" class="tocable" role="button" tabindex="0" aria-label="Saludar al perro">${perro}<g class="rotulo" id="guau" transform="translate(10,-108)"><rect x="-72" y="-27" width="144" height="40" rx="4"/><text y="2">Txakurra</text></g></g>
-<g id="g-cajas" class="tocable" role="button" tabindex="0" aria-label="Añadir una caja de cerveza"><g id="pila"></g></g>
+<g id="g-cajas" class="tocable" role="button" tabindex="0" aria-label="Añadir una caja de cerveza"><g id="enf" visibility="hidden"><g id="salta">${enfadado()}<g class="rotulo" id="grito"><rect rx="4"/><text y="2">¡Vale ya!</text></g></g></g><g id="pila"></g></g>
 <g id="g-arrate" class="tocable" role="button" tabindex="0" aria-label="Levantar la piedra"><g id="nov"></g><g class="rotulo" id="lev" transform="translate(0,36)"><rect x="-90" y="-27" width="180" height="40" rx="4"/><text y="2">Tócame, a ver</text></g></g>
 <g id="gotas" stroke="#e9f3f3" stroke-width="3" stroke-linecap="round" opacity=".8"><g>${g2}</g></g>`;
 function encaja(){const v=innerWidth<=innerHeight;esc.setAttribute('viewBox',v?'0 590 800 1090':'0 0 1600 900');
@@ -353,12 +360,22 @@ function encaja(){const v=innerWidth<=innerHeight;esc.setAttribute('viewBox',v?'
 const toca=(s,f)=>{const e=$(s);e.addEventListener('click',f);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}})};
 const ajusta=()=>document.querySelectorAll('.rotulo').forEach(e=>{const t=$('text',e),q=$('rect',e),l=parseFloat(getComputedStyle(t).fontSize),w=t.getComputedTextLength()+l*1.1;q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('y',2-l*1.22);q.setAttribute('height',l*1.72)});
 const di=(s,t)=>{$(s+' text').textContent=t;ajusta()};
-const coloca=()=>{encaja();ajusta()};
+const coloca=()=>{encaja();pila()};
 const nov=novia($('#nov'));let veces=0;
 toca('#g-arrate',()=>nov.levanta(()=>{veces++;di('#lev',veces>4?'¡Para ya, Arrate!':veces+(veces>1?' alzadas':' alzada'))}));
-let n=6;function pila(){const c=[];for(let i=0;i<n;i++)c.push(caja((i%3)*110+(Math.floor(i/3)%2?8:0),-Math.floor(i/3)*56));
- $('#pila').innerHTML=c.join('')+rot(n>=15?'No cabe ni una más':n+' cajas. Pon otra',163,44,240);ajusta()}
-pila();coloca();addEventListener('resize',coloca);document.fonts&&document.fonts.ready.then(ajusta);toca('#g-cajas',()=>{n=n>=15?6:n+1;pila()});
+/* Con TOPE cajas la pila tapa la cabeza de Ibai; con MAXC se viene abajo */
+const INI=9,TOPE=21,MAXC=24;let n=INI,cae=false;
+function pila(txt){let c='';for(let i=0;i<n;i++)c+=`<g class="cj">${caja((i%3)*110+(Math.floor(i/3)%2?8:0),-Math.floor(i/3)*56)}</g>`;
+ $('#pila').innerHTML=c+rot(txt||(n>=TOPE?n+' cajas. ¿Otra más?':n+' cajas. Pon otra'),163,48,240);
+ const e=n>=TOPE&&!cae;$('#enf').setAttribute('visibility',e?'visible':'hidden');$('#g-ibai').setAttribute('visibility',e?'hidden':'visible');
+ const alto=Math.floor(n/3)*56,esc2=innerWidth<=innerHeight?1.15:1.6;$('#enf').style.setProperty('--ey',(236*esc2-alto)+'px');ajusta()}
+const gritos=['¡Vale ya!','¡Que vale ya!','¡Que no caben!','¡Vale ya, hombre!'];
+function otraCaja(){if(cae)return;
+ if(n<MAXC){n++;if(n>=TOPE)$('#grito text').textContent=gritos[(n-TOPE)%4];pila();return}
+ cae=true;pila('¡Catacrac!');
+ if(!quieto)document.querySelectorAll('.cj').forEach((c,i)=>{const d=(i%3-1)*150+az(-60,60);c.animate([{transform:'none',opacity:1},{transform:`translate(${d}px,${Math.floor(i/3)*56+60}px) rotate(${az(-50,50)}deg)`,opacity:0}],{duration:850,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'})});
+ setTimeout(()=>{cae=false;n=INI;pila()},quieto?600:1300)}
+coloca();addEventListener('resize',coloca);document.fonts&&document.fonts.ready.then(ajusta);toca('#g-cajas',otraCaja);
 const ladra=['¡Guau!','Zaunk!','¿Y la txuleta?','Llevo los anillos'];let d=0;
 toca('#g-perro',()=>{const t=ladra[d++%4];di('#guau',t)});
 toca('#g-ibai',()=>{if(!quieto)$('#brindis').animate([{transform:'none'},{transform:'translate(-4px,-24px)'},{transform:'none'}],{duration:500})});
