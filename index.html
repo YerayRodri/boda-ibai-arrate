@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Ibai eta Arrate · Boceto para echarnos unas risas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#1c2a26;--cal:#f3f6f1;--rojo:#b4271f;--rojo2:#8c1a15;--verde:#1c5a3c;--verde2:#123d29;--prado:#5f9a4b;--mar:#2f7486;--ocre:#c99a55;--cerveza:#e2a32b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:500 1.15rem/1.55 "Alegreya Sans","Gill Sans",sans-serif;color:var(--tinta);background:var(--cal)}
+h2{font-weight:900;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0 0 1.2rem;text-wrap:balance}
+h3{font-weight:800;font-size:1.35rem;line-height:1.2;margin:0 0 .3rem}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cerveza);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:5;background:var(--verde2);color:#fff;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 max(12px,4vw)}
+nav a{padding:14px 12px;white-space:nowrap;text-decoration:none;font-weight:800;font-size:1.05rem}
+nav a:hover{background:var(--rojo)}
+.portada{position:relative;height:100svh;min-height:620px;overflow:hidden;background:linear-gradient(#a9cfd3,#e3eee4 60%)}
+#escena{position:absolute;inset:0;width:100%;height:100%;display:block}
+.titulo{position:absolute;z-index:2;left:6vw;top:86px;width:min(500px,40vw);margin:0;pointer-events:none}
+.titulo svg{width:100%;display:block;overflow:visible}
+.titulo p{font-weight:800;font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.2;margin:.7rem 0 0}
+.lluvia{position:absolute;z-index:3;right:4vw;top:72px;border:0;background:var(--cal);padding:9px 16px;font-weight:800;cursor:pointer;border-radius:4px}
+#gotas{opacity:0;transition:opacity .5s;pointer-events:none}
+.llueve #gotas{opacity:1}
+.llueve #gotas g{animation:cae .7s linear infinite}
+@keyframes cae{to{transform:translate(-30px,120px)}}
+.tocable{cursor:pointer}
+.rotulo rect{fill:var(--tinta)}
+.rotulo text{fill:#fff;font-weight:800;font-size:23px;text-anchor:middle}
+#surf{transform:translate(690px,520px)}#g-caserio{transform:translate(1160px,745px)}#g-cajas{transform:translate(150px,832px)}
+#g-arrate{transform:translate(690px,835px) scale(1.12)}#g-ibai{transform:translate(530px,820px) scale(1.12)}#g-perro{transform:translate(880px,850px)}
+.cola{animation:cola .35s ease-in-out infinite alternate;transform-origin:-44px -34px}
+@keyframes cola{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}
+.ristra{animation:ristra 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes ristra{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+section{padding:clamp(64px,10vw,120px) max(20px,7vw)}
+.dentro{max-width:1080px;margin:auto}
+.verde{background:var(--verde);color:#fff}.rojo{background:var(--rojo);color:#fff}.mar{background:#d3e6e6}
+.programa{list-style:none;margin:0;padding:0}
+.programa li{display:grid;grid-template-columns:minmax(130px,220px) 1fr;gap:8px 32px;padding:18px 0;border-top:2px solid rgba(28,42,38,.18)}
+.programa b{font-weight:900;font-size:1.35rem;line-height:1.2;color:var(--rojo)}
+.programa p{margin:0}
+.dos{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+form{display:grid;gap:18px}
+label{display:grid;gap:4px;font-weight:800}
+input[type=text],select{width:100%;padding:12px;border:0;border-radius:4px;background:#fff;color:var(--tinta);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--cerveza);height:28px}
+.boton{border:0;border-radius:4px;background:var(--cerveza);color:var(--tinta);padding:14px 22px;font-weight:900;font-size:1.2rem;cursor:pointer;justify-self:start}
+.boton:hover{background:#f2b843}
+.resultado{min-height:3.2em;font-weight:800;margin:0}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px 40px}
+.lista p{margin:0}
+details{border-top:2px solid rgba(28,42,38,.18);padding:16px 0}
+summary{cursor:pointer;font-weight:800;font-size:1.3rem}
+details p{margin:.6rem 0 0}
+footer{background:var(--tinta);color:#fff;padding:48px max(20px,7vw)}
+footer p{margin:0 auto;max-width:1080px}
+@media (max-aspect-ratio:1/1){
+ .titulo{width:min(74vw,460px);top:118px}
+ .lluvia{top:62px}
+ #g-mar{transform:translate(-40px,310px)}#g-caserio{transform:translate(470px,1140px) scale(.86)}#g-cajas{transform:translate(50px,1600px)}
+ #g-arrate{transform:translate(585px,1560px) scale(1.3)}#g-ibai{transform:translate(225px,1390px) scale(1.15)}#g-perro{transform:translate(405px,1420px)}#surf{transform:translate(376px,480px) scale(.7)}
+ .rotulo text{font-size:31px}
+}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.programa li{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Apartados">
+<a href="#boda">La boda</a><a href="#llegar">Cómo llegar</a><a href="#confirmar">Confirmar</a><a href="#dormir">Dormir</a><a href="#sopelana">Sopelana</a><a href="#regalo">Regalo</a><a href="#preguntas">Preguntas</a>
+</nav>
+
+<header class="portada" id="inicio">
+  <div class="titulo">
+    <h1 style="margin:0"><svg id="nombres" role="img" aria-label="Ibai eta Arrate"></svg></h1>
+    <p>Ezkontzen gara!<br>Fecha: cuando nos la digan</p>
+  </div>
+  <button class="lluvia" type="button" aria-pressed="false">Poner sirimiri</button>
+  <svg id="escena" preserveAspectRatio="xMidYMax slice" aria-label="Caserío con pimientos frente a los acantilados de Sopelana, con los novios, un perro y cajas de cerveza"></svg>
+</header>
+
+<main>
+<section id="boda"><div class="dentro">
+  <h2>El plan del día</h2>
+  <ul class="programa">
+    <li><b>A la hora que sea</b><div><h3>Ceremonia</h3><p>Puntualidad vasca: se empieza cuando el último acaba el zurito.</p></div></li>
+    <li><b>Un poco después</b><div><h3>Aurresku</h3><p>Todo el mundo en silencio y con el móvil en alto.</p></div></li>
+    <li><b>Con hambre</b><div><h3>Comida</h3><p>Txuleta, pimientos y más txuleta. La ensalada es decorativa.</p></div></li>
+    <li><b>Ya animados</b><div><h3>Harri-jasotze nupcial</h3><p>Arrate levanta la piedra. Ibai sujeta la cerveza, que también pesa.</p></div></li>
+    <li><b>Hasta que cierre</b><div><h3>Fiesta</h3><p>Acaba cuando se terminen las cajas. Hay muchas cajas.</p></div></li>
+  </ul>
+</div></section>
+
+<section id="llegar" class="mar"><div class="dentro">
+  <h2>Cómo llegar</h2>
+  <div class="lista">
+    <div><h3>En metro</h3><p>Línea 1 hasta Sopela. Luego, seguid el olor a txuleta.</p></div>
+    <div><h3>En coche</h3><p>Fácil de ida. Para la vuelta, mirad cuántas cajas hay en la portada y coged el autobús.</p></div>
+    <div><h3>En autobús</h3><p>Uno de ida y otro de vuelta. El de vuelta canta.</p></div>
+    <div><h3>En tabla de surf</h3><p>Entrada por la playa. Neopreno negro, que cuenta como traje.</p></div>
+  </div>
+</div></section>
+
+<section id="confirmar" class="verde"><div class="dentro dos">
+  <div>
+    <h2>Confirma y levanta la piedra</h2>
+    <form id="rsvp">
+      <label>¿Quién eres?<input type="text" name="nombre" placeholder="Nombre o mote de la cuadrilla" autocomplete="off"></label>
+      <label><span>¿Cuántos venís? <span id="n">2</span></span><input type="range" name="gente" min="1" max="10" value="2"></label>
+      <label>¿Alergias?<select name="alergia"><option>Ninguna</option><option>Al agua sin gas</option><option>A bailar</option><option>A madrugar al día siguiente</option></select></label>
+      <button class="boton">Levantar y confirmar</button>
+      <p class="resultado" role="status">Es de mentira: no se envía nada a ningún sitio.</p>
+    </form>
+  </div>
+  <svg id="frontón" viewBox="-170 -330 340 350" role="img" aria-label="Arrate levantando una piedra"></svg>
+</div></section>
+
+<section id="dormir"><div class="dentro">
+  <h2>Dónde dormir</h2>
+  <div class="lista">
+    <div><h3>El pajar del caserío</h3><p>Vistas al prado. Despertador con plumas incluido.</p></div>
+    <div><h3>El sofá de Yeray</h3><p>Plazas: una y media. Yeray todavía no lo sabe.</p></div>
+    <div><h3>Un hotel normal</h3><p>Aquí irían los de verdad, con su descuento y su botón de reservar.</p></div>
+  </div>
+</div></section>
+
+<section id="sopelana" class="mar"><div class="dentro">
+  <h2>Ya que venís a Sopelana</h2>
+  <div class="lista">
+    <div><h3>Arrietara y Atxabiribil</h3><p>Playa, olas y sitio para tumbarse el día después.</p></div>
+    <div><h3>La Salvaje</h3><p>Barinatxe para los mapas. Bajar es fácil; subir con resaca, no.</p></div>
+    <div><h3>Los acantilados</h3><p>El paseo para bajar la txuleta y sacar la foto que sube todo el mundo.</p></div>
+    <div><h3>Un bar</h3><p>Cualquiera. Preguntad por los novios, seguro que los conocen.</p></div>
+  </div>
+</div></section>
+
+<section id="regalo" class="rojo"><div class="dentro">
+  <h2>El regalo</h2>
+  <p style="font-size:1.4rem;line-height:1.4">Aceptamos cajas de cerveza, ristras de pimientos y piedras de más de 100 kilos. La cuenta del banco iría aquí, pero de momento solo hay txanpones.</p>
+</div></section>
+
+<section id="preguntas"><div class="dentro">
+  <h2>Preguntas de la cuadrilla</h2>
+  <details open><summary>¿Hay que ir elegante?</summary><p>Sí. La txapela cuenta como complemento.</p></details>
+  <details><summary>¿Y si llueve?</summary><p>No llueve, es sirimiri. Tenéis un botón en la portada para ir practicando.</p></details>
+  <details><summary>¿Va el perro?</summary><p>El perro va seguro. Los demás, según confirmen.</p></details>
+  <details><summary>¿Habrá suficiente cerveza?</summary><p>Tocad las cajas de la portada hasta quedaros tranquilos.</p></details>
+</div></section>
+</main>
+
+<footer><p>Boceto de broma: el plan, los horarios y los textos son inventados. La web de verdad la decidís vosotros.</p></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Letras de estilo vasco dibujadas a mano */
+const palo=x=>`<path d="M${x},0h30Q${x+20},50 ${x+30},100h-30Q${x+10},50 ${x},0z"/>`;
+const bar=(x,y,w)=>`<path d="M${x},${y+4}Q${x+w*.6},${y+5} ${x+w},${y-3}v28Q${x+w*.6},${y+17} ${x},${y+18}z"/>`;
+const panza=(y,h,w)=>`<path fill-rule="evenodd" d="M14,${y}H34Q${w},${y} ${w},${y+h/2}Q${w},${y+h} 34,${y+h}H14zM24,${y+15}V${y+h-15}H34Q${w-22},${y+h-15} ${w-22},${y+h/2}Q${w-22},${y+15} 34,${y+15}z"/>`;
+const L={I:[30,palo(0)],
+T:[76,`<path d="M0,-3Q38,7 76,-3V25Q38,13 0,25z"/>`+palo(23)],
+E:[60,palo(0)+bar(12,0,48)+bar(12,40,40)+bar(12,79,48)],
+A:[88,`<path d="M10,-5Q44,5 78,-5V17Q44,9 10,17z"/><path d="M34,4H50Q38,60 30,100H0Q24,60 34,4z"/><path d="M54,4H38Q50,60 58,100H88Q64,60 54,4z"/><path d="M20,60H68V74H20z"/>`],
+R:[80,palo(0)+panza(0,60,76)+`<path d="M24,56H48Q58,82 82,100H50Q34,82 24,56z"/>`],
+B:[76,palo(0)+panza(0,52,70)+panza(47,53,77)]};
+const palabra=(t,x,y,s)=>{let o='',p=0;for(const c of t){o+=`<g transform="translate(${p},0)">${L[c][1]}</g>`;p+=L[c][0]+7}return`<g transform="translate(${x},${y}) scale(${s})">${o}</g>`};
+$('#nombres').setAttribute('viewBox','0 -6 545 252');
+$('#nombres').innerHTML=`<g fill="#b4271f">${palabra('IBAI',0,0,1.12)}</g><g fill="#1c5a3c">${palabra('ETA',318,45,.6)}</g><g fill="#b4271f">${palabra('ARRATE',0,136,1.08)}</g>`;
+
+/* Rótulo que se toca */
+const rot=(t,x,y,w)=>`<g class="rotulo" transform="translate(${x},${y})"><rect x="${-w/2}" y="-27" width="${w}" height="40" rx="4"/><text y="2">${t}</text></g>`;
+/* Azar siempre igual */
+let sem=7;const az=(a,b)=>{sem=(sem*16807)%2147483647;return a+(b-a)*sem/2147483647};
+
+function ristra(x,y,n){let o=`<path d="M0,0V${n*13}" stroke="#6b4a2a" stroke-width="3"/>`;
+ for(let i=0;i<n;i++)for(const l of[-1,1]){const r=l*az(22,42),c=az(0,1)>.5?'#c22a20':'#9c1c16';
+  o+=`<g transform="translate(${l*2},${6+i*13}) rotate(${-r})"><path d="M-6,0Q-9,16 0,33Q9,16 6,0z" fill="${c}"/><path d="M-4,1Q0,-7 4,1z" fill="#3f6b2f"/></g>`}
+ return`<g transform="translate(${x},${y})"><g class="ristra" style="animation-delay:${-az(0,3)}s">${o}</g></g>`}
+
+function mar(){
+ let v='';for(let i=0;i<26;i++){const x=az(-250,1900),y=az(462,640),w=az(30,90);v+=`<path d="M${x},${y}q${w/4},-7 ${w/2},0t${w/2},0" />`}
+ let e='';for(let i=0;i<15;i++){const x=-330+i*62;e+=`<path d="M${x},720L${x+190},440"/>`}
+ return`<rect x="-400" y="450" width="2500" height="900" fill="#2f7486"/><g fill="none" stroke="#a9d3d6" stroke-width="4" stroke-linecap="round">${v}</g>
+ <g id="surf"><path d="M-46,14Q0,28 50,6Q0,12 -46,14z" fill="#fff"/><path d="M-4,10L4,-12L-6,-26M4,-12L18,8M-6,-24L-24,-16M-4,-24L16,-22" stroke="#1c2a26" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="-6" cy="-38" r="8" fill="#e7b48d"/><path d="M-19,-42Q-6,-54 8,-42z" fill="#1c2a26"/></g>
+ <a href="#sopelana" class="tocable"><clipPath id="ac"><path d="M-400,470L60,462L190,478L300,470L356,520L372,580L430,600L452,690L-400,720z"/></clipPath>
+ <g clip-path="url(#ac)"><rect x="-400" y="440" width="900" height="300" fill="#c99a55"/><g stroke="#8d6a43" stroke-width="13" opacity=".75">${e}</g><g stroke="#ecd0a0" stroke-width="5" transform="translate(24,0)">${e}</g></g>
+ <path d="M-400,455L60,447Q130,452 190,463L302,456L330,488Q240,482 190,494Q90,476 -400,490z" fill="#4f8a3f"/>
+ ${rot('Los acantilados',190,560,196)}</a>`}
+
+function caserio(){
+ let s='';for(let f=0;f<5;f++)for(let i=0;i<11;i++){const x=-300+i*55+(f%2?22:0);if(Math.abs(x+24)<104)continue;if(x>262)continue;s+=`<rect x="${x+az(0,4)}" y="${-134+f*27}" width="${az(38,48)}" height="21" rx="7" fill="${['#b9b7a9','#a5a598','#cbc8b8'][Math.floor(az(0,3))]}"/>`}
+ const vent=(x,y)=>`<g transform="translate(${x},${y})"><rect x="-22" y="-32" width="44" height="60" fill="#22332d"/><path d="M0,-32V28M-22,-4H22" stroke="#f3f6f1" stroke-width="4"/><rect x="-46" y="-34" width="23" height="64" fill="#1c5a3c"/><rect x="23" y="-34" width="23" height="64" fill="#1c5a3c"/></g>`;
+ let v='';for(let x=-262;x<=262;x+=131)v+=`<path d="M${x},-262V-146"/>`;
+ let r='';[-272,-122,-92,-56,56,92,122,272].forEach((x,i)=>r+=ristra(x,-262,6+i%3));
+ let b='';for(let x=-125;x<=125;x+=17)b+=`<path d="M${x},-186V-148"/>`;
+ return`<g class="humo" fill="#fff" opacity=".75"><circle cx="196" cy="-440" r="17"/><circle cx="216" cy="-474" r="24"/><circle cx="250" cy="-512" r="31"/></g>
+ <rect x="172" y="-418" width="46" height="90" fill="#a5a598"/><rect x="165" y="-424" width="60" height="13" fill="#6f6f64"/>
+ <path d="M-300,0V-270L0,-388L300,-270V0z" fill="#f8faf5"/>
+ <rect x="-300" y="-140" width="600" height="140" fill="#8f8f82"/>${s}
+ <g stroke="#b4271f" stroke-width="13" fill="none">${v}<path d="M-300,-262H300M-300,-146H300M-150,-320V-262M0,-378V-262M150,-320V-262M-150,-262L0,-352L150,-262"/></g>
+ ${vent(-196,-196)}${vent(196,-196)}<rect x="-32" y="-240" width="64" height="94" fill="#22332d"/>
+ <g stroke="#6b3a20" stroke-width="6"><path d="M-134,-188H134" stroke-width="9"/>${b}</g>
+ <path d="M-84,0V-72Q-84,-134 0,-134Q84,-134 84,-72V0z" fill="#d9d6c6"/><path d="M-66,0V-70Q-66,-116 0,-116Q66,-116 66,-70V0z" fill="#6b3a20"/><path d="M0,-116V0M-34,-106V0M34,-106V0" stroke="#4a2614" stroke-width="4"/><circle cx="-10" cy="-50" r="5" fill="#e2a32b"/><circle cx="10" cy="-50" r="5" fill="#e2a32b"/>
+ <path d="M-356,-244L0,-392L356,-244L346,-272L0,-424L-346,-272z" fill="#a8482c"/><path d="M-356,-244L0,-392L356,-244" stroke="#6b2a18" stroke-width="7" fill="none"/>
+ ${r}`}
+
+function novio(){return`<g>
+ <path d="M-20,0V-92H20V0H4V-70H-4V0z" fill="#22332d"/><path d="M-26,-2h24v9h-24zM2,-2h24v9h-24z" fill="#111"/>
+ <path d="M-29,-86L-24,-164Q0,-174 24,-164L29,-86z" fill="#fff" stroke="#1c2a26" stroke-width="2"/><rect x="-29" y="-100" width="58" height="17" fill="#b4271f"/><path d="M-24,-86l-9,30h13l5,-30z" fill="#b4271f"/>
+ <path d="M-9,-162L0,-154L9,-162L7,-146L0,-154L-7,-146z" fill="#1c5a3c"/>
+ <path d="M-24,-154Q-46,-130 -36,-100" stroke="#fff" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="-35" cy="-96" r="8" fill="#e7b48d"/>
+ <g id="brindis"><path d="M23,-154L48,-170L50,-200" stroke="#fff" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="38" y="-246" width="28" height="38" rx="3" fill="#e2a32b"/><path d="M36,-244q0,-14 11,-11q6,-9 13,0q10,-1 8,11z" fill="#fff"/><path d="M66,-238h10v22h-10" fill="none" stroke="#cfd8d4" stroke-width="5"/><circle cx="50" cy="-206" r="9" fill="#e7b48d"/></g>
+ <rect x="-8" y="-180" width="16" height="18" fill="#dba47c"/><ellipse cx="0" cy="-194" rx="22" ry="25" fill="#e7b48d"/>
+ <path d="M-20,-190Q-18,-164 0,-164Q18,-164 20,-190Q10,-180 0,-181Q-10,-180 -20,-190z" fill="#4a2f1f"/><path d="M-7,-177Q0,-171 7,-177" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="-8" cy="-196" r="2.8"/><circle cx="8" cy="-196" r="2.8"/>
+ <path d="M-37,-210Q-30,-229 0,-229Q32,-229 35,-212Q0,-202 -37,-210z" fill="#15201c"/><path d="M0,-228l3,-8" stroke="#15201c" stroke-width="4"/></g>`}
+
+/* Arrate y la piedra: t=0 en el suelo, t=1 arriba */
+function novia(g){
+ g.innerHTML=`<path class="velo" fill="#fff" opacity=".7"/><path class="falda" fill="#fff" stroke="#1c2a26" stroke-width="2"/><g class="cuerpo">
+ <path d="M-19,-104L-23,-160Q0,-168 23,-160L19,-104z" fill="#fff" stroke="#1c2a26" stroke-width="2"/><rect x="-21" y="-116" width="42" height="14" fill="#b4271f"/>
+ <rect x="-7" y="-178" width="14" height="18" fill="#dba47c"/><path d="M-25,-196Q-27,-226 0,-226Q27,-226 25,-196L27,-164Q14,-172 0,-172Q-14,-172 -27,-164z" fill="#4a2f1f"/><ellipse cx="0" cy="-193" rx="19" ry="23" fill="#e7b48d"/><path d="M-20,-198Q-14,-216 2,-216Q18,-214 20,-198Q8,-207 -20,-198z" fill="#4a2f1f"/>
+ <circle cx="-7" cy="-194" r="2.6"/><circle cx="7" cy="-194" r="2.6"/><path class="boca" stroke="#9c1c16" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <g><circle cx="-14" cy="-219" r="6" fill="#b4271f"/><circle cx="0" cy="-224" r="7" fill="#fff"/><circle cx="14" cy="-219" r="6" fill="#1c5a3c"/></g></g>
+ <g class="piedra"><rect x="-39" y="-31" width="78" height="62" rx="13" fill="#85877f" stroke="#1c2a26" stroke-width="2"/><path d="M-28,-20h22M10,18h18M-26,12h10M18,-14h8" stroke="#b4b6ad" stroke-width="4" stroke-linecap="round"/><text y="8" text-anchor="middle" fill="#fff" font-weight="900" font-size="21">100 kg</text></g>
+ <g fill="none" stroke="#e7b48d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path class="b1"/><path class="b2"/></g>`;
+ const q=s=>$(s,g);let ani;
+ function pose(t){const a=30*(1-t),py=-32-236*t,cx=52-6*t;
+  q('.cuerpo').setAttribute('transform',`translate(0,${a})`);
+  q('.falda').setAttribute('d',`M-19,${-106+a}Q-${34+a*.6},-50 -62,2Q0,12 62,2Q${34+a*.6},-50 19,${-106+a}z`);
+  q('.velo').setAttribute('d',`M-16,${-216+a}Q-70,-110 -78,4H78Q70,-110 16,${-216+a}z`);
+  q('.piedra').setAttribute('transform',`translate(0,${py})`);
+  q('.boca').setAttribute('d',t>.95?'M-7,-181Q0,-173 7,-181':'M-5,-179H5');
+  const y0=-152+a,ym=(y0+py)/2;
+  q('.b1').setAttribute('d',`M-22,${y0}L${-cx},${ym}L-39,${py+6}`);q('.b2').setAttribute('d',`M22,${y0}L${cx},${ym}L39,${py+6}`)}
+ pose(0);
+ return{kg:k=>q('.piedra text').textContent=k+' kg',levanta(fin){cancelAnimationFrame(ani);if(quieto){pose(1);fin&&fin();return}
+  const t0=performance.now();(function f(n){const s=(n-t0)/1000;let t;
+   if(s<1.3){const u=Math.max(0,s/1.3);t=u*u*(3-2*u)+Math.sin(u*40)*.012*(1-u)}else if(s<3)t=1;else if(s<3.5)t=1-((s-3)/.5)**2;else{pose(0);return}
+   if(s>=1.3&&fin){fin();fin=null}pose(Math.max(0,t));ani=requestAnimationFrame(f)})(t0)}}}
+
+const perro=`<g><g class="cola"><path d="M-44,-34Q-66,-46 -62,-66" stroke="#8a5530" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+ <path d="M-34,-20V0M-20,-18V0M18,-18V0M32,-20V0" stroke="#74431f" stroke-width="11" stroke-linecap="round"/><ellipse cx="-3" cy="-32" rx="47" ry="21" fill="#9a6238"/><path d="M20,-20Q34,-14 40,-34L30,-44z" fill="#e8cfae"/>
+ <circle cx="44" cy="-58" r="21" fill="#9a6238"/><ellipse cx="60" cy="-51" rx="14" ry="10" fill="#e8cfae"/><ellipse cx="72" cy="-55" rx="5" ry="4" fill="#15201c"/><circle cx="50" cy="-63" r="3.4" fill="#15201c"/><path d="M34,-76Q16,-72 22,-44Q36,-48 40,-70z" fill="#74431f"/><path d="M58,-43q3,11 9,5l1,-7z" fill="#d5605a"/>
+ <path d="M30,-42Q42,-32 52,-39" stroke="#b4271f" stroke-width="7" fill="none"/></g>`;
+const caja=(x,y)=>{let b='';for(let i=0;i<5;i++)b+=`<path d="M${11+i*19},-50v-16h3v-9h7v9h3v16z" fill="#6b3a14"/><rect x="${13.5+i*19}" y="-79" width="8" height="5" fill="#e2a32b"/>`;
+ return`<g transform="translate(${x},${y})">${b}<rect width="106" height="54" y="-54" rx="4" fill="#b4271f"/><rect x="33" y="-46" width="40" height="11" rx="5" fill="#6d120e"/><text x="53" y="-13" text-anchor="middle" font-weight="900" font-size="19" fill="#fff">ZURITO</text></g>`};
+
+const esc=$('#escena');let g2='';for(let i=0;i<90;i++){const x=az(-50,1750),y=az(-150,1750);g2+=`<path d="M${x},${y}l-9,36"/>`}
+esc.innerHTML=`<g id="nubes" fill="#fff" opacity=".85"><path d="M760,170q8,-42 54,-32q28,-44 74,-10q50,-8 48,42z"/></g>
+<g id="g-mar">${mar()}</g>
+<path id="prado" fill="#5f9a4b"/><path id="prado2" fill="#4a823b"/>
+<a href="#boda" class="tocable" id="g-caserio">${caserio()}${rot('Pasa, pasa: la boda',0,38,240)}</a>
+<g id="g-ibai" class="tocable" role="button" tabindex="0" aria-label="Brindar con Ibai">${novio()}</g>
+<g id="g-perro" class="tocable" role="button" tabindex="0" aria-label="Saludar al perro">${perro}<g class="rotulo" id="guau" transform="translate(10,-108)"><rect x="-72" y="-27" width="144" height="40" rx="4"/><text y="2">Txakurra</text></g></g>
+<g id="g-cajas" class="tocable" role="button" tabindex="0" aria-label="Añadir una caja de cerveza"><g id="pila"></g></g>
+<g id="g-arrate" class="tocable" role="button" tabindex="0" aria-label="Levantar la piedra"><g id="nov"></g><g class="rotulo" id="lev" transform="translate(0,36)"><rect x="-90" y="-27" width="180" height="40" rx="4"/><text y="2">Tócame, a ver</text></g></g>
+<g id="gotas" stroke="#e9f3f3" stroke-width="3" stroke-linecap="round" opacity=".8"><g>${g2}</g></g>`;
+function encaja(){const v=innerWidth<=innerHeight;esc.setAttribute('viewBox',v?'0 0 800 1730':'0 0 1600 900');
+ $('#nubes').setAttribute('transform',v?'translate(-250,480)':'');
+ $('#prado').setAttribute('d',v?'M-900,1090Q200,1000 460,1080T1700,1060V1740H-900z':'M-100,690Q300,610 760,690T1700,650V910H-100z');
+ $('#prado2').setAttribute('d',v?'M-900,1430Q300,1340 1700,1450V1740H-900z':'M-100,800Q500,740 1000,800T1700,790V910H-100z')}
+encaja();addEventListener('resize',encaja);
+
+const toca=(s,f)=>{const e=$(s);e.addEventListener('click',f);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}})};
+const di=(s,t)=>$(s+' text').textContent=t;
+const nov=novia($('#nov'));let veces=0;
+toca('#g-arrate',()=>nov.levanta(()=>{veces++;di('#lev',veces>4?'¡Para ya, Arrate!':veces+(veces>1?' alzadas':' alzada'))}));
+let n=6;function pila(){const c=[];for(let i=0;i<n;i++)c.push(caja((i%3)*110+(Math.floor(i/3)%2?8:0),-Math.floor(i/3)*56));
+ $('#pila').innerHTML=c.join('')+rot(n>=15?'No cabe ni una más':n+' cajas. Pon otra',163,38,240)}
+pila();toca('#g-cajas',()=>{n=n>=15?6:n+1;pila()});
+const ladra=['¡Guau!','Zaunk!','¿Y la txuleta?','Llevo los anillos'];let d=0;
+toca('#g-perro',()=>{const t=ladra[d++%4];di('#guau',t);const w=t.length*13+34,r=$('#guau rect');r.setAttribute('width',w);r.setAttribute('x',-w/2)});
+toca('#g-ibai',()=>{if(!quieto)$('#brindis').animate([{transform:'none'},{transform:'translate(-4px,-24px)'},{transform:'none'}],{duration:500})});
+const ll=$('.lluvia');ll.onclick=()=>{const s=$('.portada').classList.toggle('llueve');ll.setAttribute('aria-pressed',s);ll.textContent=s?'Quitar sirimiri':'Poner sirimiri'};
+
+const nov2=novia($('#frontón').appendChild(document.createElementNS('http://www.w3.org/2000/svg','g'))),f=$('#rsvp');
+nov2.kg(100);f.gente.oninput=()=>{$('#n').textContent=f.gente.value;nov2.kg(f.gente.value*50)};
+f.onsubmit=e=>{e.preventDefault();const r=$('.resultado');r.textContent='Hala, hala, hala…';
+ nov2.levanta(()=>{r.textContent=`¡Topa, ${f.nombre.value.trim()||'quienquiera que seas'}! ${f.gente.value*50} kilos arriba. Es de mentira: no se ha enviado nada.`})};
+</script>
+</body>
+</html>
